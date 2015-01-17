@@ -2,10 +2,10 @@ Welcome to the semaphore wiki!
 
 # The world
 
-The world is a (mostly) 2D grid of tiles.
-A tile is unit rectangle (1×1 in size).
-We identify a tile using (x,y) coordinates in the world coordinate space.
-The world is rendered to device space using [cairo's transformation matrix](http://cairographics.org/manual/cairo-Transformations.html).
+The world is a (mostly) 2D grid of tiles.  A tile is unit rectangle (1×1 in size).  We identify a tile using (x,y) coordinates in the world coordinate space.  The world is rendered to device space using [cairo's transformation matrix](http://cairographics.org/manual/cairo-Transformations.html).
+
+## Game time
+The timer maintains a list of future actions that need to occur at a specified time.  Game time is measured in *ticks*.  A *multiplier* is used to convert from real time to game time.  A multiplier value of one means one tick is equivalent to one millisecond.  Game time may start at any specified value.
 
 # Input
 ## Mouse events
