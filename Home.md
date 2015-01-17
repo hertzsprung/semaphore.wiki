@@ -7,6 +7,14 @@ A tile is unit rectangle (1×1 in size).
 We identify a tile using (x,y) coordinates in the world coordinate space.
 The world is rendered to device space using [cairo's transformation matrix](http://cairographics.org/manual/cairo-Transformations.html).
 
-Mapping mouse event to the world
+# Input
+## Mouse events
+Assuming for now the whole of the screen is given to rendering the world (no floating dialog windows etc)
+
+A mouse event may be an interaction with:
+- a train
+- a tile (points, signals, etc)
 
 The device coordinates of click events must be translated to world coordinate space using [cairo_device_to_user()](http://cairographics.org/manual/cairo-Transformations.html#cairo-device-to-user)
+
+Once we know which tile has been clicked, we must query each handler in our input handler list asking if it wishes to handle the event.  Our input handler list should be: `[train_input_handler, tile_input_handler]` because, if a train occupies a tile, we assume the user wants to interact with the train rather than the tile itself.
