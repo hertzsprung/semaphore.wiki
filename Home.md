@@ -8,7 +8,10 @@ The world is a (mostly) 2D grid of tiles.  A tile is unit rectangle (1×1 in siz
 The timer maintains a list of future actions that need to occur at a specified time.  Game time is measured in *ticks*.  A *multiplier* is used to convert from real time to game time.  A multiplier value of one means one tick is equivalent to one millisecond.  Game time may start at any specified value.
 
 # Action list
-All unexecuted actions before or at the current game time are executed in chronological order.  If multiple actions occur at exactly the same time, the order in which they are invoked is undefined.  An action comprises a function and a void* context.  An action may generate more actions which it can put onto the action list.
+All unexecuted actions before or at the current game time are executed in chronological order.  If multiple actions occur at exactly the same time, the order in which they are invoked is undefined.  An action function might want to know:
+- the sem_heap_entry itself (which contains the time and context)
+- the sem_heap, so that it can add further actions to the list
+- the time that the action_list was executed
 
 TODO: how are we going to alloc/free sem_heap_entries given that actions can add new instances of themselves?
 
