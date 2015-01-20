@@ -4,6 +4,9 @@ Welcome to the semaphore wiki!
 
 The world is a (mostly) 2D grid of tiles.  A tile is unit rectangle (1×1 in size).  We identify a tile using (x,y) coordinates in the world coordinate space.  The world is rendered to device space using [cairo's transformation matrix](http://cairographics.org/manual/cairo-Transformations.html).
 
+## Layers
+To handle graded junctions, we might need two layers of tiles.  That way, we could even add >2 layers for even fancier junctions.  When a train is going to move to a new tile, it must check all layers.  When rendering, each layer will replot the tile so that the trains underneath are partially obscured.
+
 ## Game time
 The timer maintains a list of future actions that need to occur at a specified time.  Game time is measured in *ticks*.  A *multiplier* is used to convert from real time to game time.  A multiplier value of one means one tick is equivalent to one millisecond.  Game time may start at any specified value.
 
