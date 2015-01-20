@@ -35,5 +35,18 @@ Once we know which tile has been clicked, we must query each handler in our inpu
 
 In the future, we should detect drag vs click if the mouse moves too far from its original position while the button is down.
 
+`sem_input_event`
+ - time (game time)
+ - type (just a positive number to represent a primary/secondary/tertiary action, could correspond to l/m/r mouse button for example)
+ - (x,y) coord of tile
+
+1. translate keyboard/mouse input into something more abstract (primary/secondary/tertiary action) depending on mouse button/key/modifiers
+2. translate into a meaningful action in the game world (model with a sem_action?)
+
+- may wish to do nothing (if the tile doesn't have a train on it)
+- may wish to change the train state
+- may wish to insert an action onto the heap
+
+
 # Trains
 A train may be moving or not.  In our first iteration, we will let the user click on the train to start or stop it.  The click event is passed to the train_input_handler which modifies the `sem_train.moving` flag.  When the train action is executed, it checks this flag.  If the train is moving, it adds another action to the heap 
