@@ -27,9 +27,13 @@ A mouse event may be an interaction with:
 - a train
 - a tile (points, signals, etc)
 
+We should fire the input event on mouse up, not mouse down.  That way, we could let the user cancel an erroneous click by pressing Esc.
+
 The device coordinates of click events must be translated to world coordinate space using [cairo_device_to_user()](http://cairographics.org/manual/cairo-Transformations.html#cairo-device-to-user)
 
 Once we know which tile has been clicked, we must query each handler in our input handler list asking if it wishes to handle the event.  Our input handler list should be: `[train_input_handler, tile_input_handler]` because, if a train occupies a tile, we assume the user wants to interact with the train rather than the tile itself.
+
+In the future, we should detect drag vs click if the mouse moves too far from its original position while the button is down.
 
 # Trains
 A train may be moving or not.  In our first iteration, we will let the user click on the train to start or stop it.  The click event is passed to the train_input_handler which modifies the `sem_train.moving` flag.  When the train action is executed, it checks this flag.  If the train is moving, it adds another action to the heap 
