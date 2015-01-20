@@ -13,7 +13,8 @@ All unexecuted actions before or at the current game time are executed in chrono
 - the sem_heap, so that it can add further actions to the list
 - the time that the action_list was executed
 
-TODO: how are we going to alloc/free sem_heap_entries given that actions can add new instances of themselves?
+## Freeing `sem_heap_entries`
+`sem_heap_execute()` is responsible for destroying actions.  For now, just use a `bool` to indicate whether `sem_heap_execute()` should `free()` `sem_heap_entries`.  Later, we could use a NULLable function pointer if we need to do custom destruction (of nested objects in the action context, for example)
 
 # Input
 ## Mouse events
@@ -26,3 +27,6 @@ A mouse event may be an interaction with:
 The device coordinates of click events must be translated to world coordinate space using [cairo_device_to_user()](http://cairographics.org/manual/cairo-Transformations.html#cairo-device-to-user)
 
 Once we know which tile has been clicked, we must query each handler in our input handler list asking if it wishes to handle the event.  Our input handler list should be: `[train_input_handler, tile_input_handler]` because, if a train occupies a tile, we assume the user wants to interact with the train rather than the tile itself.
+
+# Trains
+A train may be moving or not.  In our first iteration, we will let the user click on the train to start or stop it.  The click event is passed to the train_input_handler which modifies the `sem_train.moving` flag.  When the train action is executed, it checks this flag.  If the train is moving, it adds another action to the heap 
