@@ -49,4 +49,9 @@ In the future, we should detect drag vs click if the mouse moves too far from it
 
 
 # Trains
-A train may be moving or not.  In our first iteration, we will let the user click on the train to start or stop it.  The click event is passed to the train_input_handler which modifies the `sem_train.moving` flag.  When the train action is executed, it checks this flag.  If the train is moving, it adds another action to the heap 
+A train may be moving or not.  In our first iteration, we will let the user click on the train to start or stop it.  The click event is passed to the train_input_handler which modifies the `sem_train.moving` flag.  When the train action is executed, it checks this flag.  If the train is moving, it adds another action to the heap.
+
+## Movement
+When a train movement occurs we must find out what the train's new direction is.  The train must ask the underlying track what its new direction should be.
+
+More thoughts: this takes care of regular track and points.  We could use a similar technique for signals changing a train's speed.  Also need to think about buffer stops etc.
