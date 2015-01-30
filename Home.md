@@ -17,7 +17,11 @@ All unexecuted actions before or at the current game time are executed in chrono
 - the time that the action_list was executed
 
 ## Freeing `sem_heap_entries`
-`sem_heap_execute()` is responsible for destroying actions.  For now, just use a `bool` to indicate whether `sem_heap_execute()` should `free()` `sem_heap_entries`.  Later, we could use a NULLable function pointer if we need to do custom destruction (of nested objects in the action context, for example)
+`sem_heap_execute()` is responsible for destroying actions.  For now, just use a `bool` to indicate whether `sem_heap_execute()` should `free()` `sem_heap_entries`.  Later, we could use a NULLable function pointer if we need to do custom destruction (of nested objects in the action context, for example).
+
+This is fine except that we can't share contexts between actions.  For example, a `train_action_context` should be passed from one action to the next (on successive moves, for example) so we don't want to destroy and create new contexts for every action.
+
+Instead, let's have `sem_action_list_execute()` set `action->destroyable = true` before calling the action function.  If the action function wants to mutate the action and add it back to the heap, it should set `action->destroyable = false` (or, better yet, we could make `sem_heap_insert()` do this for us).  After the action function has returned, `sem_action_list_execute()` checks to see if  `action->destroyable` is still true and, if so, calls action->free function pointer to free any children, then free()s the action itself.  Mutations to the action must not involve changing pointer references otherwise we could create a memory leak.  
 
 # Input
 ## Mouse events
