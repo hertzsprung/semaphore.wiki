@@ -55,6 +55,15 @@ In the future, we should detect drag vs click if the mouse moves too far from it
 # Trains
 A train may be moving or not.  In our first iteration, we will let the user click on the train to start or stop it.  The click event is passed to the train_input_handler which modifies the `sem_train.moving` flag.  When the train action is executed, it checks this flag.  If the train is moving, it adds another action to the heap.
 
+## Crashes
+Happens when either
+- two cars occupy the same tile
+- two adjacent cars of one train and two adjacent cars of another occupy the same point shared by a 2x2 square of tiles (for when tracks cross diagonally)
+
+Any time any train moves it must check if it has collided with any other train.  This isn't especially scalable but, for example, with 100 moving trains that's 100*100=10000 collision detections which is probably still fast enough.
+
+Once two trains have crashed the no longer move.  In the original RailPro this was game over but I don't think that should be mandatory in semaphore.
+
 ## Movement
 When a train movement occurs we must find out what the train's new direction is.  The train must ask the underlying track what its new direction should be.
 
